@@ -51,7 +51,7 @@ y.plus(1).toString();    // '124.4568'
 
 This could be considered to make *bignumber.js* easier to use than *decimal.js*, and perhaps more suitable for financial applications, because the user doesn't need to worry about losing precision unless an operation involving division is used.
 
-Conversely, *decimal.js* may be considered better for more scientifc applications as it can handle very small or large values more efficiently: for example, it does not have the limitation of *bignumber.js* that if adding a BigNumber value with a small exponent to one with a large exponent, *bignumber.js* will attempt to perform the operation to full precision which may involve the creation of a massive array, and consequently cause the operation to hang.
+Conversely, *decimal.js* may be considered better for more scientific applications as it can handle very small or large values more efficiently: for example, it does not have the limitation of *bignumber.js* that if adding a BigNumber value with a small exponent to one with a large exponent, *bignumber.js* will attempt to perform the operation to full precision which may involve the creation of a massive array, and consequently cause the operation to hang.
 
 *decimal.js* also adds `exp`, `ln`, `log` and `random` functions, and supports non-integer powers, which *bignumber.js* does not. These additions make *decimal.js* significantly larger than *bignumber.js*.
 
