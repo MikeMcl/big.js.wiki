@@ -1,15 +1,5 @@
 ##What is the difference between big.js, bignumber.js and decimal.js?##
 
-In short:
-
-*big.js*: minimalist; easy-to-use; precision specified in decimal places; precision applied to division only.
-
-*bignumber.js*: bases 2-64; configuration options; NaN; Infinity; precision specified in decimal places; precision applied to division only; base prefixes.
-
-*decimal.js*: bases 2-64; configuration options; NaN; Infinity; non-integer powers, exp, ln, log; precision specified in significant digits; precision always applied; random numbers.
-
-At length:
-
 *big.js* is a minimalist arbitrary-precision library. It is the simplest and smallest of the three, less than half the size of *bignumber.js* and with only half the number of methods. It doesn't accept NaN or Infinity as legitimate values, it doesn't work with numbers of other bases, and the only runtime configuration available is the ability to set the number of decimal places and rounding mode of operations involving division.
 
 ```javascript
