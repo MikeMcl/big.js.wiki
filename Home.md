@@ -39,9 +39,9 @@ Among the various runtime configuration options of *bignumber.js* and *decimal.j
 
 ```javascript
 var x = new Decimal(987654321);
-x.toString();        // '987654321'
+x.toString();          // '987654321'
 Decimal.config({ toExpPos: 4 });
-x.toString();        // '9.87654321e+8'
+x.toString();          // '9.87654321e+8'
 ```
 
 *decimal.js* was orginally intended to be version two of *bignumber.js* but I decided to make them separate libraries. The main difference between them is that with *decimal.js* precision is specified in terms of significant digits instead of decimal places, and all calculations are rounded to the precision (similar to Python's decimal module) rather than just those involving division.
