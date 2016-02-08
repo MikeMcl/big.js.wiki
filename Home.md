@@ -9,36 +9,39 @@ var x = new Big(5);
 x.div(3).toString();    // '1.6666667' 
 ```
 
-Like the other two libraries, it includes `toExponential`, `toFixed` and `toPrecision` methods. Unlike the others, it stores values in base 10 which makes it easy to change the properties of a `Big` number directly if required
+All three ibraries include the `toExponential`, `toFixed` and `toPrecision` methods. 
+
+*bignumber.js* and *decimal.js* store values in a higher base than *big.js* so they will be faster when performing operations on values with a large number of digits. However, because *big.js* stores values in base 10, it is easy to change the properties of a `Big` number directly if required
 
 ```javascript
 var x = new Big('123.456');
-x.c;             // [1, 2, 3, 4, 5, 6] (coefficient, i.e. significand/mantissa)
-x.e;             // 2 (exponent)
-x.s;             // 1 (sign)
+x.c;                   // [1, 2, 3, 4, 5, 6] (coefficient, i.e. significand/mantissa)
+x.e;                   // 2 (exponent)
+x.s;                   // 1 (sign)
 x.e = -3;
-x.toString();    // '0.00123456'
+x.toString();          // '0.00123456'
 ```
 
-*bignumber.js* and *decimal.js* store values in a higher base than *big.js* so they will be faster when performing operations on values with a large number of digits. They also support NaN and Infinity and can work with values in other bases.
+*bignumber.js* and *decimal.js* can work with values in other bases, and support the prefixes such as '0x' for hexdecimal. *decimal.js* can also handle binary, octal and hexdecimal values in binary exponential notation, such as found in the C programming language.
 
 ```javascript
 var x = new BigNumber('ff.8', 16);
-x.toString();      // '255.5'
-x.toString(16);    // 'ff.8'
+x.toString();          // '255.5'
+x.toString(16);        // 'ff.8'
 
 var x = new Decimal('0xff.8');
-x.toString();      // '255.5'
-x.toHexadecimal(); // '0xff.8'
+x.toString();          // '255.5'
+x.toHexadecimal();     // '0xff.8'
+x.toHex(3);            // '0x1.ffp+7'
 ```
 
-*bignumber.js* and *decimal.js* also have various runtime configuration options, such as the ability to set the modulo mode and the exponent value at which `toString` produces exponential notation.
+Among the various runtime configuration options of *bignumber.js* and *decimal.js* is the ability to set the exponent value at which `toString` produces exponential notation.
 
 ```javascript
 var x = new Decimal(987654321);
-x.toString();    // '987654321'
+x.toString();        // '987654321'
 Decimal.config({ toExpPos: 4 });
-x.toString();    // '9.87654321e+8'
+x.toString();        // '9.87654321e+8'
 ```
 
 *decimal.js* was orginally intended to be version two of *bignumber.js* but I decided to make them separate libraries. The main difference between them is that with *decimal.js* precision is specified in terms of significant digits instead of decimal places, and all calculations are rounded to the precision (similar to Python's decimal module) rather than just those involving division.
