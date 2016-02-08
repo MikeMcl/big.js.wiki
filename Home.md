@@ -20,15 +20,19 @@ x.e = -3;
 x.toString();    // '0.00123456'
 ```
 
-*bignumber.js* and *decimal.js* store values in a higher base than *big.js* so they will be faster when performing operations on values with a large number of digits. They also support NaN and Infinity and can work with values in other bases (2 to 64 inclusive).
+*bignumber.js* and *decimal.js* store values in a higher base than *big.js* so they will be faster when performing operations on values with a large number of digits. They also support NaN and Infinity and can work with values in other bases.
 
 ```javascript
 var x = new BigNumber('ff.8', 16);
 x.toString();      // '255.5'
 x.toString(16);    // 'ff.8'
+
+var x = new Decimal('0xff.8');
+x.toString();      // '255.5'
+x.toHexadecimal(); // '0xff.8'
 ```
 
-*bignumber.js* and *decimal.js* also have various runtime configuration options, such as the ability to set the exponent value at which toString produces exponential notation.
+*bignumber.js* and *decimal.js* also have various runtime configuration options, such as the ability to set the modulo mode and the exponent value at which `toString` produces exponential notation.
 
 ```javascript
 var x = new Decimal(987654321);
@@ -51,13 +55,6 @@ y.plus(1).toString();    // '124.4568'
 
 This could be considered to make *bignumber.js* easier to use than *decimal.js*, and perhaps more suitable for financial applications, because the user doesn't need to worry about losing precision unless an operation involving division is used.
 
-Conversely, *decimal.js* may be considered better for more scientific applications as it can handle very small or large values more efficiently: for example, it does not have the limitation of *bignumber.js* that if adding a BigNumber value with a small exponent to one with a large exponent, *bignumber.js* will attempt to perform the operation to full precision which may involve the creation of a massive array, and consequently cause the operation to hang.
+Conversely, *decimal.js* may be considered better for more scientific applications as it can handle very small or large values more efficiently: for example, it does not have the limitation of *bignumber.js* that if adding a BigNumber value with a small exponent to one with a large exponent, *bignumber.js* will attempt to perform the operation to full precision which may make the operation unviable in terms of time taken.
 
-*decimal.js* also adds `exp`, `ln`, `log` and `random` functions, and supports non-integer powers, which *bignumber.js* does not. These additions make *decimal.js* significantly larger than *bignumber.js*.
-
-One thing that *bignumber.js* has that *decimal.js* currently does not, is support for binary, octal and hexadecimal prefixes
-
-```javascript
-var x = new BigNumber('0b1101');
-x.toString()    // '13' 
-```
+*decimal.js* also supports non-integer powers and adds the trigonometric functions and `exp`, `ln`, and `log` methods. These additions make *decimal.js* significantly larger than *bignumber.js*.
