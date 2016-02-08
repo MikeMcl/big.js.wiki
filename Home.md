@@ -1,6 +1,6 @@
 ##What is the difference between big.js, bignumber.js and decimal.js?##
 
-*big.js* is a minimalist arbitrary-precision library. It is the simplest and smallest of the three, less than half the size of *bignumber.js* and with only half the number of methods. It doesn't accept NaN or Infinity as legitimate values, it doesn't work with numbers of other bases, and the runtime configuration opions are limited to setting the number of decimal places and rounding mode of operations involving division. (As of v3.1.0, the exponent values at which `toString` produces exponential notation can also be set.)
+*big.js* is a minimalist arbitrary-precision library. It is the simplest and smallest of the three, less than half the size of *bignumber.js* and with only half the number of methods. It doesn't accept `NaN` or `Infinity` as legitimate values, it doesn't work with numbers of other bases, and the runtime configuration opions are limited to setting the number of decimal places and rounding mode of operations involving division. (As of v3.1.0, the exponent values at which `toString` produces exponential notation can also be set.)
 
 ```javascript
 Big.DP = 7;
@@ -22,7 +22,7 @@ x.e = -3;
 x.toString();          // '0.00123456'
 ```
 
-*bignumber.js* and *decimal.js* can work with values in other bases, and support the prefixes such as '0x' for hexdecimal. *decimal.js* can also handle binary, octal and hexdecimal values in binary exponential notation, such as found in the C programming language.
+*bignumber.js* and *decimal.js* can work with values in other bases, and support the prefixes such as `'0x'` for hexdecimal. *decimal.js* can also handle binary, octal and hexdecimal values in binary exponential notation, such as found in the C programming language.
 
 ```javascript
 var x = new BigNumber('ff.8', 16);
