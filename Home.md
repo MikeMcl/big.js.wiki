@@ -1,6 +1,6 @@
 ## What is the difference between big.js, bignumber.js and decimal.js?
 
-*big.js* is a minimalist arbitrary-precision library. It is the simplest and smallest of the three, less than half the size of *bignumber.js* and with only half the number of methods. It doesn't accept `NaN` or `Infinity` as legitimate values, it doesn't work with numbers of other bases, and the runtime configuration opions are limited to setting the number of decimal places and rounding mode of operations involving division, and the exponent value at which `toString` produces exponential notation.
+*big.js* is a minimalist arbitrary-precision library. It is the simplest and smallest of the three, less than half the size of *bignumber.js* and with only half the methods. It doesn't accept `NaN` or `Infinity` as legitimate values, it doesn't work with numbers of other bases, and the runtime configuration opions are limited to setting the number of decimal places and rounding mode of operations involving division, and the exponent value at which `toString` produces exponential notation.
 
 ```javascript
 Big.DP = 7;
@@ -11,16 +11,7 @@ x.div(3).toString();    // '1.6666667'
 
 All three libraries include the `toExponential`, `toFixed` and `toPrecision` methods of JavaScript's Number type. 
 
-*bignumber.js* and *decimal.js* store values in a higher base than *big.js* so they may be faster when performing operations on values with a large number of digits. However, because *big.js* stores values in base 10, it is easy to change the properties of a `Big` number directly:
-
-```javascript
-var x = new Big('123.456');
-x.c;                   // [1, 2, 3, 4, 5, 6] (coefficient, i.e. significand/mantissa)
-x.e;                   // 2 (exponent)
-x.s;                   // 1 (sign)
-x.e = -3;
-x.toString();          // '0.00123456'
-```
+*bignumber.js* and *decimal.js* store values in a higher base than *big.js* so they may be faster when performing operations on values with a large number of digits. 
 
 *bignumber.js* and *decimal.js* can work with values in other bases, and support the prefixes such as `'0x'` for hexdecimal. *decimal.js* can also handle binary, octal and hexdecimal values in binary exponential notation, such as found in the C programming language.
 
