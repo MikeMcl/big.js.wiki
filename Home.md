@@ -9,7 +9,7 @@ var x = new Big(5);
 x.div(3).toString();    // '1.6666667' 
 ```
 
-All three ibraries include the `toExponential`, `toFixed` and `toPrecision` methods. 
+All three libraries include the `toExponential`, `toFixed` and `toPrecision` methods of JavaScript's Number type. 
 
 *bignumber.js* and *decimal.js* store values in a higher base than *big.js* so they will be faster when performing operations on values with a large number of digits. However, because *big.js* stores values in base 10, it is easy to change the properties of a `Big` number directly if required
 
@@ -35,16 +35,7 @@ x.toHexadecimal();     // '0xff.8'
 x.toHex(3);            // '0x1.ffp+7'
 ```
 
-Among the various runtime configuration options of *bignumber.js* and *decimal.js* is the ability to set the exponent value at which `toString` produces exponential notation.
-
-```javascript
-var x = new Decimal(987654321);
-x.toString();          // '987654321'
-Decimal.config({ toExpPos: 4 });
-x.toString();          // '9.87654321e+8'
-```
-
-*decimal.js* was orginally intended to be version two of *bignumber.js* but I decided to make them separate libraries. The main difference between them is that with *decimal.js* precision is specified in terms of significant digits instead of decimal places, and all calculations are rounded to the precision (similar to Python's decimal module) rather than just those involving division.
+*decimal.js* was orginally developed through adding support for non-integer powers to *bignumber.js*, but I decided to release it as a separate library. The main difference between them is that precision is specified in terms of significant digits in *decimal.js* instead of decimal places, and all calculations are rounded to the precision (similar to Python's decimal module) rather than just those involving division.
 
 ```javascript
 Bignumber.config({ DECIMAL_PLACES: 3, ROUNDING_MODE; 1 });
@@ -56,8 +47,8 @@ var y = new Decimal('123.456789');
 y.plus(1).toString();    // '124.4568'
 ```
 
-This could be considered to make *bignumber.js* easier to use than *decimal.js*, and perhaps more suitable for financial applications, because the user doesn't need to worry about losing precision unless an operation involving division is used.
+*bignumber.js* is perhaps more suitable for financial applications because the user doesn't need to worry about losing precision unless an operation involving division is used.
 
-Conversely, *decimal.js* may be considered better for more scientific applications as it can handle very small or large values more efficiently: for example, it does not have the limitation of *bignumber.js* that if adding a BigNumber value with a small exponent to one with a large exponent, *bignumber.js* will attempt to perform the operation to full precision which may make the operation unviable in terms of time taken.
+*decimal.js* may be better for more scientific applications as it can handle very small or large values more efficiently: for example, it does not have the limitation of *bignumber.js* that if adding a BigNumber value with a small exponent to one with a large exponent, *bignumber.js* will attempt to perform the operation to full precision which may make the time taken for the operation unviable.
 
-*decimal.js* also supports non-integer powers and adds the trigonometric functions and `exp`, `ln`, and `log` methods. These additions make *decimal.js* significantly larger than *bignumber.js*.
+As mentioned above, *decimal.js* also supports non-integer powers and adds the trigonometric functions and `exp`, `ln`, and `log` methods. These additions make *decimal.js* significantly larger than *bignumber.js*.
